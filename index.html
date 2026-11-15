@@ -73,7 +73,7 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;heigh
 .hero{position:relative;padding:4.5rem 0 5rem;overflow:hidden}
 .glow{position:absolute;width:560px;height:560px;right:-120px;top:-60px;border-radius:50%;background:radial-gradient(circle,var(--glow),transparent 68%);opacity:.7;z-index:0}
 .glow{translate:0 var(--parallax-y,0px)}
-.hero .wrap{position:relative;z-index:1;display:grid;gap:2.5rem;align-items:center;grid-template-columns:minmax(0,1.08fr) minmax(300px,.92fr)}
+.hero .wrap{position:relative;z-index:1;display:grid;gap:2.5rem;align-items:center;grid-template-columns:minmax(0,1fr)}
 h1{font-family:var(--head);font-weight:800;font-size:clamp(2.4rem,6vw,4.6rem);line-height:1.02;letter-spacing:-.035em}
 .hero h1{max-width:18ch;font-size:clamp(3rem,5.2vw,4.2rem)}
 .word-clip{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.1em}
@@ -415,46 +415,9 @@ footer{border-top:1px solid var(--line);padding:2rem 0;color:var(--muted);font-s
         </div>
         <small class="hero-subnote">Serving home and interiors businesses across Kenya</small>
       </div>
-      <div class="hero-visual">
-        <div class="phone" aria-label="Example WhatsApp conversation that ends in a confirmed order">
-          <div class="phone-top"><div class="avatar">G</div><div><b>New customer</b><span>online</span></div></div>
-          <div class="chat" id="chat">
-            <div class="msg in">Hi, is the 3-seater sofa still available?</div>
-            <div class="msg out">Yes! We have grey and oat. Want delivery photos?</div>
-            <div class="msg in">Grey please. Can you deliver tomorrow?</div>
-            <div class="msg out">It’s KSh 48,000, delivery included. Pay by M-Pesa and it’s yours.</div>
-            <div class="msg in">Sent ✅</div>
-            <div class="msg out">Order confirmed. See you tomorrow 🚚</div>
-            <div class="typing" id="typing"><i></i><i></i><i></i></div>
-          </div>
-        </div>
-      </div>
     </div>
   </div>
 
-  <section class="reel" id="reel">
-    <div class="stage" id="stage" role="img" aria-label="Looping animation: chats turn into sales, a responsive website comes together, and a growth line climbs a mountain to Growth Solutions">
-      <div class="sc s1"><div class="k"><span class="ln"><span>Chats in.</span></span><span class="ln gr"><span>Sales out.</span></span></div></div>
-      <div class="sc s2"><div class="chat2">
-        <div class="b in">Is this still available?</div>
-        <div class="b out">Yes! Sending photos now 📸</div>
-        <div class="b in">How much with delivery?</div>
-        <div class="b out">Free this week. Pay by M-Pesa.</div>
-        <div class="b in">Sent ✅</div>
-        <div class="sold">Order confirmed<i class="cf"></i><i class="cf"></i><i class="cf"></i><i class="cf"></i><i class="cf"></i><i class="cf"></i><i class="cf"></i><i class="cf"></i><i class="cf"></i><i class="cf"></i></div>
-      </div></div>
-      <div class="sc s3"><div class="dsg">
-        <div class="bw"><div class="tb"><i></i><i></i><i></i></div><div class="pg"><div class="nv"></div><div class="hr"><b></b><s></s><div class="bt"></div></div><div class="cd"><div></div><div></div><div></div></div></div></div>
-        <div class="ph"><div class="im"></div><div class="l1"></div><div class="l2"></div><div class="wa">Order now</div></div>
-        <div class="tile"><div class="sws"><i class="a"></i><i class="b2"></i><i class="c"></i></div><div class="aa">Aa</div></div>
-      </div><div class="cap">Designed for every screen</div></div>
-      <div class="sc s4"><div class="mt" id="mt">
-        <svg viewBox="0 0 1000 400" aria-hidden="true"><path class="m1" d="M0 400V250L120 210 220 250 330 170 450 240 560 140 680 210 800 90 900 40 1000 130V400Z"/><path class="m2" d="M0 400V320L150 280 280 330 420 270 580 320 740 250 900 290 1000 260V400Z"/><path id="gp" d="M30 360C150 350 230 300 330 260S520 200 600 170S780 90 900 42" fill="none" stroke="#1FE16C" stroke-width="5" stroke-linecap="round"/></svg>
-        <div class="lb" data-f=".35">Enquiries</div><div class="lb" data-f=".68">Replies</div><div class="lb" data-f="1">Orders</div><div class="sr"></div>
-      </div></div>
-      <div class="sc s5"><div class="out"><div class="nm"><span class="g">Growth</span> Solutions<em class="by2">by Adam</em></div><p>Websites and WhatsApp systems that turn chats into customers.</p></div></div>
-    </div>
-  </section>
 
   <section>
     <div class="wrap">
@@ -777,76 +740,7 @@ footer{border-top:1px solid var(--line);padding:2rem 0;color:var(--muted);font-s
     reveals.forEach(function(element){element.classList.add('is-visible');});
   }
 
-  var chat=document.getElementById('chat');
-  var typing=document.getElementById('typing');
-  var messages=Array.prototype.slice.call(chat.querySelectorAll('.msg'));
-  var messageIndex=0,chatTimer=null;
-  chat.classList.add('chat-animated');
-  function showNextMessage(){
-    if(messageIndex>=messages.length){
-      chatTimer=window.setTimeout(function(){
-        messages.forEach(function(message){message.classList.remove('is-visible');});
-        messageIndex=0;
-        showNextMessage();
-      },3500);
-      return;
-    }
-    var message=messages[messageIndex];
-    var outgoing=message.classList.contains('out');
-    if(outgoing) typing.classList.add('is-active');
-    chatTimer=window.setTimeout(function(){
-      typing.classList.remove('is-active');
-      message.classList.add('is-visible');
-      messageIndex++;
-      chatTimer=window.setTimeout(showNextMessage,700);
-    },outgoing?900:350);
-  }
-  function setChatVisible(visible){
-    if(visible){
-      if(chatTimer===null) chatTimer=window.setTimeout(showNextMessage,600);
-    }else{
-      window.clearTimeout(chatTimer);
-      chatTimer=null;
-      typing.classList.remove('is-active');
-      messages.forEach(function(message){message.classList.remove('is-visible');});
-      messageIndex=0;
-    }
-  }
-  if('IntersectionObserver' in window){
-    var chatObserver=new IntersectionObserver(function(entries){
-      entries.forEach(function(entry){setChatVisible(entry.isIntersecting);});
-    },{threshold:.1});
-    chatObserver.observe(chat);
-  }else{
-    setChatVisible(true);
-  }
 
-  var stage=document.getElementById('stage');
-  if(stage){
-    var scenes=Array.prototype.slice.call(stage.querySelectorAll('.sc'));
-    var durations=[2500,2900,2900,3100,3800];
-    var sceneIndex=0,sceneTimer=null;
-    stage.classList.add('scene-ready');
-    function advanceScene(){
-      scenes.forEach(function(scene){scene.classList.remove('is-active');});
-      scenes[sceneIndex].classList.add('is-active');
-      sceneTimer=window.setTimeout(advanceScene,durations[sceneIndex]);
-      sceneIndex=(sceneIndex+1)%scenes.length;
-    }
-    function setStageVisible(visible){
-      stage.classList.toggle('is-in-view',visible);
-      if(visible&&sceneTimer===null) advanceScene();
-      else if(!visible){window.clearTimeout(sceneTimer);sceneTimer=null;}
-    }
-    if('IntersectionObserver' in window){
-      var stageObserver=new IntersectionObserver(function(entries){
-        entries.forEach(function(entry){setStageVisible(entry.isIntersecting);});
-      },{threshold:.05});
-      stageObserver.observe(stage);
-    }else{
-      setStageVisible(true);
-    }
-  }
 })();
 </script>
 <script>
